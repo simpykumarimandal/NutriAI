@@ -1,0 +1,14 @@
+{
+  "name": "dietplanner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Weekly diet planner with account-based saved plans and CSV-backed recommendations.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2"
+  }
+}

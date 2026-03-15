@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diet Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>Weekly Diet Planner</h1>
+        <p class="subtitle">
+          Scalable diet planner with a condition catalog and rule-based meal
+          generation.
+        </p>
+
+        <form id="planner-form">
+          <div class="grid">
+            <label>
+              Food preference
+              <select id="dietType" required>
+                <option value="vegan">Vegan</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="eggetarian">Eggetarian</option>
+                <option value="non-veg">Non-Veg</option>
+                <option value="keto">Keto</option>
+                <option value="paleo">Paleo</option>
+                <option value="mediterranean">Mediterranean</option>
+                <option value="dash">DASH</option>
+                <option value="high-protein">High-Protein</option>
+              </select>
+            </label>
+
+            <label>
+              Cuisine
+              <select id="cuisineType" required>
+                <option value="indian">Indian</option>
+                <option value="western">Western</option>
+                <option value="french">French</option>
+                <option value="mix">Mix (Indian + Western)</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Select health conditions (multi-select)
+            <select id="conditions" multiple size="10"></select>
+            <small id="catalog-size"
+              >Tip: click to toggle multiple conditions (no Ctrl needed).</small
+            >
+          </label>
+
+          <label>
+            Foods to avoid (optional)
+            <input
+              id="avoidFoods"
+              type="text"
+              placeholder="e.g. peanuts, mushroom, tofu"
+            />
+          </label>
+
+          <label>
+            Daily calorie target (kcal)
+            <input
+              id="calorieTarget"
+              type="number"
+              min="800"
+              max="4500"
+              step="50"
+              value="2000"
+            />
+          </label>
+
+          <label>
+            Goal
+            <select id="goalType">
+              <option value="maintain">Maintain</option>
+              <option value="weight-loss">Weight Loss</option>
+              <option value="muscle-gain">Muscle Gain</option>
+            </select>
+          </label>
+
+          <fieldset>
+            <legend>Personal Profile</legend>
+            <div class="grid">
+              <label>
+                Age
+                <input
+                  id="ageInput"
+                  type="number"
+                  min="12"
+                  max="100"
+                  value="28"
+                />
+              </label>
+              <label>
+                Gender
+                <select id="genderInput">
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+              <label>
+                Weight (kg)
+                <input
+                  id="weightInput"
+                  type="number"
+                  min="30"
+                  max="250"
+                  step="0.1"
+                  value="65"
+                />
+              </label>
+              <label>
+                Height (cm)
+                <input
+                  id="heightInput"
+                  type="number"
+                  min="120"
+                  max="230"
+                  step="0.1"
+                  value="165"
+                />
+              </label>
+            </div>
+            <label>
+              BMI
+              <input id="bmiInput" type="number" step="0.1" readonly />
+            </label>
+          </fieldset>
+
+          <div class="grid">
+            <label>
+              Plan duration
+              <select id="planDuration">
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly (4 weeks)</option>
+              </select>
+            </label>
+            <label>
+              Variety level
+              <input
+                id="varietyLevel"
+                type="range"
+                min="0"
+                max="100"
+                step="5"
+                value="35"
+              />
+              <small id="varietyLabel">Moderate variety</small>
+            </label>
+          </div>
+
+          <div class="action-bar no-print">
+            <button type="button" id="randomize-seed-btn" class="btn-secondary">
+              Shuffle Variety
+            </button>
+          </div>
+
+          <button type="submit">Generate Plan</button>
+        </form>
+        <div class="account-row no-print">
+          <label for="accountName">Account</label>
+          <input
+            id="accountName"
+            type="text"
+            placeholder="e.g. simran"
+            maxlength="40"
+          />
+        </div>
+        <div class="action-bar no-print">
+          <button id="save-plan-btn" type="button">Save Plan</button>
+          <button id="load-plan-btn" type="button" class="btn-secondary">
+            Load Last Plan
+          </button>
+          <button id="clear-plan-btn" type="button" class="btn-secondary">
+            Clear Saved
+          </button>
+          <button id="export-pdf-btn" type="button" class="btn-secondary">
+            Export PDF
+          </button>
+          <button id="refresh-history-btn" type="button" class="btn-secondary">
+            Refresh History
+          </button>
+        </div>
+        <!--<small id="plan-status"></small>-->
+        <div id="plan-history" class="history-panel no-print hidden"></div>
+
+        <section class="card assistant-card no-print">
+          <h3>Ask the Diet Assistant</h3>
+          <p class="subtitle">
+            Try: "I want vegetarian meals for PCOD and inflammation"
+          </p>
+          <div class="assistant-row">
+            <input
+              id="assistant-query"
+              type="text"
+              placeholder="Ask for meal suggestions..."
+            />
+            <button id="assistant-ask-btn" type="button">Ask</button>
+          </div>
+          <div id="assistant-response" class="assistant-response"></div>
+        </section>
+      </section>
+
+      <section id="results" class="card hidden">
+        <h2>Your Weekly Diet Plan</h2>
+        <p id="strategy"></p>
+        <div id="daily-guides"></div>
+        <div id="plan-insights"></div>
+        <div id="weekly-plan"></div>
+        <div id="substitutions"></div>
+        <div id="grocery-list"></div>
+      </section>
+    </main>
+
+    <footer class="note">
+      This planner is educational and not a medical diagnosis. Please validate
+      with your doctor or dietitian.
+    </footer>
+
+    <script src="conditions-data.js"></script>
+    <script src="foods-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
