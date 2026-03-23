@@ -25,3 +25,5 @@ Weekly diet planner with condition-aware recommendations, CSV dataset integratio
 
 - SQLite database file: `data/dietplanner.db`
 - Local browser fallback is still available when backend is unreachable.
+
+LINK- https://nutriai-rgxm.onrender.com/
